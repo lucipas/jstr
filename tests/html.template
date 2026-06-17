@@ -1,0 +1,4 @@
+the length of {{.user}} is {{len .user}} characters
+{{if .ally}}
+{{.ally}}
+{{end}}The first element in this array is {{index .teddy.array 0 }}

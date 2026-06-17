@@ -7,6 +7,8 @@ import (
 	"io"
 	"log"
 	"os"
+	"strings"
+	"time"
 	"text/template"
 )
 
@@ -17,6 +19,20 @@ func main() {
 		fmt.Println("Use '-' as the second argument to read JSON from stdin.")
 		os.Exit(1)
 	}
+	
+	funcMap := template.FuncMap{
+		"upper": strings.ToUpper,
+		"now": func(fmt ...string) string {
+			layout := time.UnixDate
+	
+			if len(fmt) > 0 && fmt[0] != "" {
+				layout = fmt[0]
+			}
+	
+			return time.Now().Format(layout)
+		},
+	}
+
 
 	templatePath := os.Args[1]
 	jsonSource := os.Args[2]
@@ -53,7 +69,7 @@ func main() {
 	}
 
 	// 5. Compile and execute the template
-	tmpl, err := template.New("engine").Parse(string(templateBytes))
+	tmpl, err := template.New("engine").Funcs(funcMap).Parse(string(templateBytes))
 	if err != nil {
 		log.Fatalf("Error compiling template: %v", err)
 	}
