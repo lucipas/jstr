@@ -1,1 +1,2 @@
-echo "{{ .body }}" > neomutt "{{ .to }}" {{now "2006/01/02"}} {{if .subject}}-s "{{.subject}}"{{else}}{{end}}
+{{now "01/02/2006"}}
+{{env "PATH"}}

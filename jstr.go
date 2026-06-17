@@ -8,8 +8,8 @@ import (
 	"log"
 	"os"
 	"strings"
-	"time"
 	"text/template"
+	"time"
 )
 
 func main() {
@@ -19,20 +19,25 @@ func main() {
 		fmt.Println("Use '-' as the second argument to read JSON from stdin.")
 		os.Exit(1)
 	}
-	
+
 	funcMap := template.FuncMap{
 		"upper": strings.ToUpper,
 		"now": func(fmt ...string) string {
 			layout := time.UnixDate
-	
+
 			if len(fmt) > 0 && fmt[0] != "" {
 				layout = fmt[0]
 			}
-	
+
 			return time.Now().Format(layout)
 		},
+		"env": func(key string) string {
+			if value, ok := os.LookupEnv(key); ok {
+				return value
+			}
+			return ""
+		},
 	}
-
 
 	templatePath := os.Args[1]
 	jsonSource := os.Args[2]
